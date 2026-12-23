@@ -7,7 +7,7 @@
 - Chrome 在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，指定本目录。
 - Firefox 在 `about:debugging#/runtime/this-firefox` 选择「临时载入附加组件」，打开本目录的 `manifest.json`。
 
-运行仅需 `manifest.json` 和 `src/`。无构建步骤，无网络请求、持久存储、常驻脚本或站点授权。
+运行仅需 `manifest.json`、`src/` 和 `icons/`。无构建步骤，无网络请求、持久存储、常驻脚本或站点授权。
 
 ## 范围
 
@@ -15,7 +15,7 @@
 
 ## 开发
 
-使用 Node 24，依次运行 `npm ci` 与 `npm test`。jsdom 仅用于测试。可用 `web-ext lint --ignore-files 'tests/**' 'package*.json' README.md` 检查扩展。
+使用 Node 24，依次运行 `npm ci` 与 `npm test`。jsdom 仅用于测试。运行 `npm run build` 可离线生成 Edge/Chrome 和 Firefox 两份 ZIP，无需安装依赖。使用 `web-ext lint --source-dir dist/clipmd-firefox.zip` 检查 Firefox 包。图标已随仓库提供，可用 `node scripts/icons.mjs` 重新生成。
 
 `selectionToMd(fragment, { baseURL, ancestors })` 接受已解析的 DOM 节点或 DocumentFragment。可选的 ancestors 为由近到远的祖先元素数组。弹窗使用同一函数处理注入脚本返回的纯数据快照。
 
