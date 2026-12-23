@@ -18,3 +18,15 @@
 使用 Node 24，依次运行 `npm ci` 与 `npm test`。jsdom 仅用于测试。可用 `web-ext lint --ignore-files 'tests/**' 'package*.json' README.md` 检查扩展。
 
 `selectionToMd(fragment, { baseURL, ancestors })` 接受已解析的 DOM 节点或 DocumentFragment。可选的 ancestors 为由近到远的祖先元素数组。弹窗使用同一函数处理注入脚本返回的纯数据快照。
+
+### Chrome E2E
+
+运行 `npm run test:chrome`，默认使用 macOS 的 Google Chrome。也可指定宿主机 Chrome for Testing，例如：
+
+```sh
+CHROME_BIN=/path/to/chrome-headless-shell CHROME_SINGLE_PROCESS=1 npm run test:chrome
+```
+
+单进程选项用于无法启动多进程 Chrome 的环境。测试使用临时配置和本地拦截的页面，会改写浏览器剪贴板。Playwright 仅作开发依赖，不下载浏览器。
+
+测试加载实际弹窗页面和模块，用 CDP 隔离世界执行弹窗传入的选区函数。Headless Shell 无扩展服务，测试桥接了 tab 查询和 scripting 调度，未覆盖工具栏点击、activeTab 授权或原生扩展安装。每组检查 Markdown 预览及两个复制按钮的 Clipboard API 回读，另检查拒绝写入后的手动复制提示。纯文本按 Chrome 原生选区字符串比较，隐藏元素过滤只用于 Markdown。

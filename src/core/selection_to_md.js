@@ -37,6 +37,12 @@ export function snapshot(fragment, ancestors = []) {
     }
     return item
   }
+  function excluded(node) {
+    if (node.nodeType !== 1) return false
+    if (node.matches('script,style,template,noscript,button,[hidden],[aria-hidden="true"],.sr-only')) return true
+    const style = node.ownerDocument.defaultView?.getComputedStyle(node) ?? node.style
+    return style?.display === 'none'
+  }
   function read(node) {
     if (range && !range.intersectsNode(node)) return ''
     if (node.nodeType === 3) {
@@ -45,9 +51,14 @@ export function snapshot(fragment, ancestors = []) {
       return node.substringData(start, end - start)
     }
     if (node.nodeType !== 1 && node.nodeType !== 11) return ''
-    if (node.matches?.('script,style,template,noscript,button,[hidden],[aria-hidden="true"]')) return ''
+    if (excluded(node)) return ''
     return describe(node, Array.from(node.childNodes, read).filter(Boolean))
   }
+  // A selection can start inside an excluded subtree, even below a list or pre.
+  for (let parent = fragment.parentElement; parent; parent = parent.parentElement) {
+    if (excluded(parent)) return { tree: '', plain, baseURL }
+  }
+  if (!range && ancestors.some(excluded)) return { tree: '', plain, baseURL }
   let tree = read(fragment)
   for (const parent of ancestors) tree = describe(parent, tree.tag === 'root' ? tree.children : [tree])
   return { tree, plain, baseURL }

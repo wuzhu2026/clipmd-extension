@@ -61,3 +61,18 @@ test('manifest scope and popup', async () => {
   for (const key of ['host_permissions','background','content_scripts']) assert.ok(!(key in manifest))
   await readFile(new URL(manifest.action.default_popup, root))
 })
+
+test('exclude hidden descendants from Markdown', () => {
+  assert.equal(md('A<span class="sr-only">reader</span><span style="display:none">css</span><span aria-hidden="true">aria</span><noscript>fallback</noscript>B'), 'AB')
+})
+
+test('computed display and hidden ancestors of a real range', () => {
+  const { window } = new JSDOM('<style>.off{display:none}</style><p>A<span class="off">css</span><span class="sr-only"><code>reader</code></span>B</p>', { runScripts: 'outside-only' })
+  const capture = window.eval('(' + snapshot.toString() + ')')
+  const p = window.document.querySelector('p')
+  window.getSelection().setBaseAndExtent(p.firstChild, 0, p.lastChild, 1)
+  assert.equal(selectionToMd(capture()), 'AB')
+  const text = p.querySelector('code').firstChild
+  window.getSelection().setBaseAndExtent(text, 0, text, 3)
+  assert.equal(selectionToMd(capture()), '')
+})
