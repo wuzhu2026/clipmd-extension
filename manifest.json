@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "ClipMD",
+  "version": "0.1.0",
+  "description": "Preview and copy just the selected part of a page as Markdown.",
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "action": {
+    "default_title": "ClipMD",
+    "default_popup": "src/popup/index.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "clipmd@wuzhu.local",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
