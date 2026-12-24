@@ -1,5 +1,45 @@
 # ClipMD 0.1.0
 
+> 100% local, zero-`<all_urls>` Manifest V3 browser extension for Chrome, Edge, and Firefox. Select just the part of a web page or AI response you want, preview the Markdown locally, and copy it — **with zero persistent host permissions, zero background scripts, zero network requests, and zero telemetry**.
+
+- **Landing page & live demo:** https://wuzhu2026.github.io/clipmd/
+- **Privacy policy:** [PRIVACY.md](PRIVACY.md)
+
+## Why ClipMD
+
+Copying answers from ChatGPT, Claude, Gemini, or docs often breaks code fences, flattens tables, loses ordered list numbering, or pulls in hidden UI clutter — while many "copy to Markdown" extensions request `<all_urls>` permissions or break on every UI redesign.
+
+ClipMD works straight on your **current DOM text selection**:
+
+- **Minimal permissions only:** `activeTab`, `scripting`, and `clipboardWrite`. Runs only when you click the icon.
+- **Preview before copying:** inspect the generated Markdown in the popup before writing to the clipboard; choose **Copy Markdown** or **Copy as plain text**.
+- **Works across sites without brittle CSS selectors:** parses standard semantic HTML inside the selection and nearest ancestor tags (headings, fenced code blocks, ordered/unordered lists, links, inline formatting, simple GFM tables). Filters out hidden elements when generating Markdown.
+- **Zero runtime dependencies & reproducible builds:** plain ES modules with offline packaging scripts for both Chrome/Edge and Firefox MV3.
+
+## Known Boundaries
+
+Operates on normal DOM text selections in the main document. Does not recover raw model Markdown, CSS-generated content, cross-frame selections, or restricted browser pages. Tables use the first row as the GFM header without expanding merged cells.
+
+## Load Locally
+
+- **Chrome / Edge:** open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked**, and select this directory.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `manifest.json`.
+
+## Development & Tests
+
+Requires Node.js 24 (`jsdom` and `playwright` are dev-only dependencies for testing; runtime has zero dependencies):
+
+```sh
+npm ci
+npm test
+npm run build
+npm run test:chrome
+```
+
+---
+
+## 中文说明
+
 在普通网页选中一段回答，点击 ClipMD 查看 Markdown 预览，再选择 **Copy Markdown** 或 **Copy as plain text**。改变选区后重新打开弹窗刷新。仅点击复制时写入剪贴板。
 
 ## 本地加载
