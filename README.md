@@ -3,6 +3,7 @@
 > 100% local, zero-`<all_urls>` Manifest V3 browser extension for Chrome, Edge, and Firefox. Select just the part of a web page or AI response you want, preview the Markdown locally, and copy it — **with zero persistent host permissions, zero background scripts, zero network requests, and zero telemetry**.
 
 - **Landing page & live demo:** https://wuzhu2026.github.io/clipmd/
+- **Direct download (Chrome/Edge & Firefox ZIP, SHA-256 verified):** https://github.com/wuzhu2026/clipmd-extension/releases/tag/v0.1.0
 - **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 
 ## Why ClipMD
