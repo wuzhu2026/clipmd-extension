@@ -2,6 +2,7 @@
 
 > 100% local, zero-`<all_urls>` Manifest V3 browser extension for Chrome, Edge, and Firefox. Select just the part of a web page or AI response you want, preview the Markdown locally, and copy it — **with zero persistent host permissions, zero background scripts, zero network requests, and zero telemetry**.
 
+- **Microsoft Edge Add-ons (Live v0.1.0):** https://microsoftedge.microsoft.com/addons/detail/aiaenjfcoaeccfhanlfbpeklhofgjnno
 - **Landing page & live demo:** https://wuzhu2026.github.io/clipmd/
 - **Direct download (Chrome/Edge & Firefox ZIP, SHA-256 verified):** https://github.com/wuzhu2026/clipmd-extension/releases/tag/v0.1.0
 - **Privacy policy:** [PRIVACY.md](PRIVACY.md)
@@ -16,7 +17,7 @@ ClipMD works straight on your **current DOM text selection**:
 - **Preview before copying:** inspect the generated Markdown in the popup before writing to the clipboard; choose **Copy Markdown** or **Copy as plain text**.
 - **Works across sites without brittle CSS selectors:** parses standard semantic HTML inside the selection and nearest ancestor tags (headings, fenced code blocks, ordered/unordered lists, links, inline formatting, simple GFM tables). Filters out hidden elements when generating Markdown.
 - **Zero runtime dependencies & reproducible builds:** plain ES modules with offline packaging scripts for both Chrome/Edge and Firefox MV3.
-- **Auditable in 60 seconds:** no bundler, no minification, no background service worker — the shipped zip is ~15 KB (9 files including icons) with just **201 lines of plain JS** (`selection_to_md.js`: 166, `popup.js`: 35).
+- **Auditable in plain source:** no bundler, no minification, no background service worker — the shipped zip is ~15 KB (9 files including icons) with just **201 lines of plain JS** (`selection_to_md.js`: 166, `popup.js`: 35).
 
 ## Known Boundaries
 
