@@ -4,7 +4,7 @@
 
 - **Microsoft Edge Add-ons (Live v0.1.0):** https://microsoftedge.microsoft.com/addons/detail/aiaenjfcoaeccfhanlfbpeklhofgjnno
 - **Landing page & live demo:** https://wuzhu2026.github.io/clipmd/
-- **Direct download (Chrome/Edge & Firefox ZIP, SHA-256 verified):** https://github.com/wuzhu2026/clipmd-extension/releases/tag/v0.1.0
+- **GitHub Release (Chrome/Edge & Firefox ZIPs + SHA-256):** https://github.com/wuzhu2026/clipmd-extension/releases/tag/v0.1.0
 - **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 
 ## Why ClipMD
