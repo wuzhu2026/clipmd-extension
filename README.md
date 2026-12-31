@@ -8,6 +8,8 @@
 - **GitHub Release (Chrome/Edge & Firefox ZIPs + SHA-256):** https://github.com/wuzhu2026/clipmd-extension/releases/tag/v0.1.0
 - **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 
+![ClipMD preview: select only what you need on a web page and copy clean Markdown locally](store-listing/screenshot-1-hero.png)
+
 ## Why ClipMD
 
 Copying answers from ChatGPT, Claude, Gemini, or docs often breaks code fences, flattens tables, loses ordered list numbering, or pulls in hidden UI clutter — while many "copy to Markdown" extensions request `<all_urls>` permissions or break on every UI redesign.
